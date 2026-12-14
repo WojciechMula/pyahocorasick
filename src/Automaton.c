@@ -952,7 +952,16 @@ automaton_iter(PyObject* self, PyObject* args, PyObject* keywds) {
     }
 
     if (end_tmp != -1) {
+        if (end_tmp < 0 or end_tmp > end) {
+            PyErr_Format(PyExc_IndexError, "end index not in range 0..%zd", end);
+            return NULL;
+        }
         end = end_tmp;
+    }
+
+    if (start < 0 or start > end) {
+        PyErr_Format(PyExc_IndexError, "start index not in range 0..%zd", end);
+        return NULL;
     }
 
     return automaton_search_iter_new(

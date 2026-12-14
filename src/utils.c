@@ -406,4 +406,5 @@ void assign_input(struct Input* dst, struct Input* src) {
     dst->wordlen    = src->wordlen;
     dst->word       = src->word;
     dst->py_word    = src->py_word; // Note: there is no INCREF
+    dst->is_copy    = src->is_copy;
 }
